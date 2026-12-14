@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>စိတ်ဆိုးပြေပြီလား? 💕</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: "Pyidaungsu", "Noto Sans Myanmar", system-ui, -apple-system, sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      overflow: hidden;
+      background: linear-gradient(135deg, #ffe6ee 0%, #fff0f5 50%, #e8f4ff 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      padding: 20px;
+    }
+
+    .card {
+      position: relative;
+      z-index: 5;
+      background: rgba(255, 255, 255, 0.9);
+      backdrop-filter: blur(10px);
+      border-radius: 28px;
+      padding: 40px 28px;
+      max-width: 440px;
+      width: 100%;
+      text-align: center;
+      box-shadow: 0 20px 50px rgba(255, 105, 135, 0.18);
+      border: 2px solid #ffd6e0;
+    }
+
+    .emoji-top {
+      font-size: 64px;
+      margin-bottom: 14px;
+      animation: float 2.4s ease-in-out infinite;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-8px); }
+    }
+
+    h1 {
+      font-size: 26px;
+      color: #d6336c;
+      margin-bottom: 12px;
+      line-height: 1.5;
+    }
+
+    p.sub {
+      font-size: 15px;
+      color: #6c5ce7;
+      margin-bottom: 28px;
+      line-height: 1.6;
+    }
+
+    .btn-row {
+      display: flex;
+      gap: 16px;
+      justify-content: center;
+      align-items: center;
+      min-height: 60px;
+    }
+
+    button {
+      border: none;
+      border-radius: 999px;
+      padding: 13px 26px;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.18s ease, box-shadow 0.2s ease, background 0.2s ease;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    #yesBtn {
+      background: linear-gradient(135deg, #ff4d8d, #ff758f);
+      color: #fff;
+      box-shadow: 0 8px 20px rgba(255, 77, 141, 0.35);
+    }
+
+    #yesBtn:hover {
+      transform: scale(1.06);
+    }
+
+    #noBtn {
+      background: #f1f3f5;
+      color: #495057;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.08);
+      position: relative;
+      z-index: 10;
+    }
+
+    .message-box {
+      display: none;
+      margin-top: 22px;
+      padding: 18px;
+      border-radius: 18px;
+      background: #fff0f6;
+      border: 1.5px dashed #ff85a1;
+      color: #c92a2a;
+      font-size: 16px;
+      line-height: 1.7;
+    }
+
+    .hint {
+      margin-top: 16px;
+      font-size: 13px;
+      color: #868e96;
+      min-height: 20px;
+    }
+
+    .heart {
+      position: fixed;
+      top: -20px;
+      font-size: 20px;
+      pointer-events: none;
+      z-index: 1;
+      animation: fall linear forwards;
+    }
+
+    @keyframes fall {
+      to {
+        transform: translateY(110vh) rotate(360deg);
+        opacity: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="card">
+    <div class="emoji-top" id="mainEmoji">🥺👉👈</div>
+    <h1 id="questionText">စိတ်ဆိုးပြေပြီလားဟင်?</h1>
+    <p class="sub" id="subText">
+      အမ စိတ်ဆိုးနေရင် ကိုယ်လည်း စိတ်မကောင်းဘူး...<br />
+      ပြန်ချစ်ပေးပါတော့နော် 💕
+    </p>
+
+    <div class="btn-row">
+      <button id="yesBtn">ပြေပြီ 💖</button>
+      <button id="noBtn">မပြေသေးဘူး 😤</button>
+    </div>
+
+    <div class="hint" id="hintText"></div>
+
+    <div class="message-box" id="messageBox">
+      ဟေး! စိတ်ဆိုးပြေသွားပြီပေါ့ 😍<br />
+      နောက်ထပ်လည်း အမ စိတ်ညစ်အောင် မလုပ်တော့ပါဘူးနော်။ အရမ်းချစ်တယ်! 🫶✨
+    </div>
+  </div>
+
+  <script>
+    const yesBtn = document.getElementById("yesBtn");
+    const noBtn = document.getElementById("noBtn");
+    const questionText = document.getElementById("questionText");
+    const subText = document.getElementById("subText");
+    const mainEmoji = document.getElementById("mainEmoji");
+    const hintText = document.getElementById("hintText");
+    const messageBox = document.getElementById("messageBox");
+
+    const teaseMessages = [
+      "ဟာ... မနှိပ်နဲ့လေ ပြေးပြီနော် 🏃‍♂️💨",
+      "အမ စိတ်ဆိုးပြေပါတော့ ချော့နေတာကို 🥺",
+      "ဒီဘက်မှာလည်း မရှိဘူး... ပတ်ပြေးနေပြီ 😜",
+      "မုန့်ဝယ်ကျွေးမယ်လေ... ပြေတော့နော် 🧋🍰",
+      "ဖက်ထားလိုက်မယ်နော်... စိတ်မဆိုးနဲ့တော့ 🤗💕"
+    ];
+
+    let moveCount = 0;
+    let isDetached = false;
+
+    function moveNoButton() {
+      if (!isDetached) {
+        const rect = noBtn.getBoundingClientRect();
+        noBtn.style.position = "fixed";
+        noBtn.style.left = rect.left + "px";
+        noBtn.style.top = rect.top + "px";
+        isDetached = true;
+      }
+
+      const padding = 20;
+      const btnWidth = noBtn.offsetWidth;
+      const btnHeight = noBtn.offsetHeight;
+      const maxX = Math.max(padding, window.innerWidth - btnWidth - padding);
+      const maxY = Math.max(padding, window.innerHeight - btnHeight - padding);
+
+      const angle = moveCount * 1.15;
+      const centerX = window.innerWidth / 2 - btnWidth / 2;
+      const centerY = window.innerHeight / 2 - btnHeight / 2;
+      const radiusX = Math.min(220, (window.innerWidth - btnWidth) * 0.36);
+      const radiusY = Math.min(200, (window.innerHeight - btnHeight) * 0.36);
+
+      let nextX = centerX + Math.cos(angle) * radiusX;
+      let nextY = centerY + Math.sin(angle) * radiusY;
+
+      nextX = Math.min(maxX, Math.max(padding, nextX));
+      nextY = Math.min(maxY, Math.max(padding, nextY));
+
+      noBtn.style.left = `${nextX}px`;
+      noBtn.style.top = `${nextY}px`;
+
+      hintText.textContent = teaseMessages[moveCount % teaseMessages.length];
+      moveCount++;
+
+      const scale = Math.min(1.35, 1 + moveCount * 0.03);
+      yesBtn.style.transform = `scale(${scale})`;
+    }
+
+    noBtn.addEventListener("mouseenter", moveNoButton);
+    noBtn.addEventListener("touchstart", (e) => {
+      e.preventDefault();
+      moveNoButton();
+    }, { passive: false });
+    noBtn.addEventListener("click", (e) => {
+      e.preventDefault();
+      moveNoButton();
+    });
+
+    function spawnHeart() {
+      const heart = document.createElement("div");
+      heart.className = "heart";
+      const hearts = ["💖", "💕", "💗", "🌸", "✨"];
+      heart.textContent = hearts[Math.floor(Math.random() * hearts.length)];
+      heart.style.left = Math.random() * 100 + "vw";
+      heart.style.animationDuration = (Math.random() * 2 + 2.5) + "s";
+      heart.style.fontSize = (Math.random() * 14 + 16) + "px";
+      document.body.appendChild(heart);
+
+      setTimeout(() => heart.remove(), 4500);
+    }
+
+    yesBtn.addEventListener("click", () => {
+      mainEmoji.textContent = "🥰🎉💐";
+      questionText.textContent = "ပျော်လိုက်တာ အမရယ်!";
+      subText.textContent = "စိတ်ဆိုးပြေပေးတဲ့အတွက် အရမ်းကျေးဇူးတင်ပါတယ် ❤️";
+      noBtn.style.display = "none";
+      yesBtn.style.transform = "scale(1)";
+      hintText.textContent = "";
+      messageBox.style.display = "block";
+
+      for (let i = 0; i < 25; i++) {
+        setTimeout(spawnHeart, i * 100);
+      }
+    });
+
+    setInterval(spawnHeart, 900);
+  </script>
+</body>
+</html>
